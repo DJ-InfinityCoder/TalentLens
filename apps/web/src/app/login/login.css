@@ -1,0 +1,106 @@
+.login {
+  color-scheme: light;
+  background: #f3f7ff;
+  color: #0c2457;
+  --login-muted: #52648f;
+  --login-border: #d5e0f8;
+  --login-blue: #3074fe;
+}
+
+.login .brand {
+  background: #0d2350;
+  padding: clamp(28px, 3.5vw, 64px);
+  align-content: end;
+}
+
+.login .login-intro p {
+  font: inherit;
+  font-size: clamp(2rem, 3vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.login-intro ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  color: #d9e6ff;
+}
+
+.login-intro li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.login-intro li::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  background: #6a9bfe;
+}
+
+.login .login-panel { background: inherit; }
+.login .login-content, .login .login-form { width: min(100%, 25rem); }
+.login-content h1 { font-size: 2rem; line-height: 1.15; }
+.login-description { color: var(--login-muted); margin-top: 4px; }
+.login .login-form { margin-top: 18px; }
+.login-form input {
+  background: #fff;
+  border-color: var(--login-border);
+  border-radius: 6px;
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.login :focus-visible {
+  outline: 1px solid var(--login-blue);
+  outline-offset: 2px;
+}
+
+.login .demo-fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed #aebcdd;
+  border-radius: 6px;
+  color: var(--login-muted);
+  font-size: .875rem;
+}
+
+.login-demo-button {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid var(--login-border);
+  border-radius: 6px;
+  background: #e6eeff;
+  color: #1f5de0;
+}
+
+.login-demo-button:hover { border-color: var(--login-blue); }
+
+.login-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  border-radius: 6px;
+  background: var(--login-blue);
+  font-weight: 700;
+}
+
+.login-submit:hover:not(:disabled) { background: #2563eb; }
+.login-submit:disabled { opacity: .75; cursor: wait; }
+
+@media (max-width: 700px) {
+  .login .brand { gap: 24px; padding: 24px; }
+  .login-intro ul { display: none; }
+  .login .login-panel { padding: 24px; }
+}

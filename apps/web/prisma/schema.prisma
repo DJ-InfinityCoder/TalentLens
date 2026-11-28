@@ -1,0 +1,202 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum JobStatus {
+  DRAFT
+  RUBRIC_READY
+  ACTIVE
+  CLOSED
+}
+
+enum CandidateStatus {
+  UPLOADED
+  VALIDATING
+  PARSING
+  REDACTING
+  FILTERING
+  EVALUATING
+  COMPLETE
+  FAILED
+  QUARANTINED
+}
+
+enum Tier {
+  SHORTLIST
+  HOLD
+  REJECT
+}
+
+enum Decision {
+  PENDING
+  SHORTLISTED
+  ON_HOLD
+  REJECTED
+}
+
+enum FlagType {
+  HIDDEN_TEXT
+  INJECTION_PATTERN
+  DUPLICATE
+  TIMELINE_OVERLAP
+  IMPOSSIBLE_TENURE
+  HARD_FILTER_FAIL
+  LOW_CONFIDENCE
+  SKEPTIC_DISAGREEMENT
+  UNVERIFIED_EVIDENCE
+}
+
+enum Severity {
+  INFO
+  WARN
+  HIGH
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  jobs         Job[]
+  createdAt    DateTime @default(now())
+}
+
+model Job {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id])
+  title          String
+  jdText         String      @db.Text
+  status         JobStatus   @default(DRAFT)
+  activeRubricId String?
+  rubrics        Rubric[]
+  candidates     Candidate[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+model Rubric {
+  id           String       @id @default(cuid())
+  jobId        String
+  job          Job          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  version      Int
+  content      Json // must-haves, nice-to-haves, weights, disqualifiers, hard filters
+  biasFindings Json? // flagged JD language and suggested rewrites
+  approvedAt   DateTime?
+  createdAt    DateTime     @default(now())
+  evaluations  Evaluation[]
+
+  @@unique([jobId, version])
+}
+
+model Candidate {
+  fingerprint      String[]        @default([])
+  id               String          @id @default(cuid())
+  jobId            String
+  job              Job             @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  displayId        String // e.g. "C-0412", used instead of name in UI lists
+  runId            String?
+  runRubricId      String?
+  sourceUrl        String?
+  sheetData        Json?
+  originalFilename String
+  fileHash         String // SHA-256 for duplicate detection
+  filePath         String
+  mimeType         String
+  status           CandidateStatus @default(UPLOADED)
+  stage            String? // fine-grained progress label
+  errorMessage     String?
+  redactedText     String?         @db.Text
+  profile          Json? // normalized profile from the Extractor
+  decision         Decision        @default(PENDING)
+  decisionNote     String?
+  decidedAt        DateTime?
+  evaluation       Evaluation?
+  flags            Flag[]
+  agentRuns        AgentRun[]
+  createdAt        DateTime        @default(now())
+
+  @@unique([jobId, fileHash])
+  @@index([jobId, status])
+}
+
+model Evaluation {
+  id                 String    @id @default(cuid())
+  candidateId        String    @unique
+  candidate          Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  rubricId           String
+  rubric             Rubric    @relation(fields: [rubricId], references: [id])
+  technicalScore     Int
+  impactScore        Int
+  potentialScore     Int
+  finalScore         Int
+  tier               Tier
+  confidence         Float // 0 to 1
+  summary            String    @db.Text
+  pros               Json // [{point, evidenceQuote, verified}]
+  cons               Json
+  interviewQuestions Json
+  criteriaResults    Json?
+  fairnessReport     Json?
+  skepticReport      Json?
+  needsHumanReview   Boolean   @default(false)
+  promptVersion      String
+  createdAt          DateTime  @default(now())
+}
+
+model AgentRun {
+  id           String    @id @default(cuid())
+  candidateId  String
+  candidate    Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  agent        String
+  model        String
+  inputTokens  Int       @default(0)
+  outputTokens Int       @default(0)
+  costUsd      Decimal   @default(0) @db.Decimal(10, 6)
+  latencyMs    Int       @default(0)
+  output       Json
+  createdAt    DateTime  @default(now())
+}
+
+model Flag {
+  id          String    @id @default(cuid())
+  candidateId String
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  type        FlagType
+  severity    Severity
+  detail      String
+  resolved    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  jobId       String?
+  candidateId String?
+  action      String // RUBRIC_APPROVED, DECISION_SET, EXPORT, REEVALUATE ...
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([jobId, createdAt])
+}
+
+model ProcessedEvent {
+  eventId   String   @id
+  createdAt DateTime @default(now())
+}
+
+model RateLimit {
+  id        String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

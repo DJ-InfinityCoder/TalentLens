@@ -1,0 +1,121 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?Set NEXTAUTH_SECRET in .env}
+      AUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      AGENT_SERVICE_URL: ${AGENT_SERVICE_URL:-http://api:8000}
+      AGENT_API_KEY: ${AGENT_API_KEY:?Set AGENT_API_KEY in .env}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Set WEBHOOK_SECRET in .env}
+      RETENTION_DAYS: ${RETENTION_DAYS:-30}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-talentlens-resumes}
+      UPLOAD_DIR: /data/uploads
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      SHOW_DEMO_CREDENTIALS: ${SHOW_DEMO_CREDENTIALS:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_started
+    volumes:
+      - uploads:/data/uploads
+
+  api:
+    build: apps/agent-service
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      AGENT_API_KEY: ${AGENT_API_KEY:?Set AGENT_API_KEY in .env}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      OTEL_SDK_DISABLED: "true"
+      CREWAI_DISABLE_TELEMETRY: "true"
+      GEMINI_MAX_CONCURRENCY: ${GEMINI_MAX_CONCURRENCY:-4}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL_SMALL: ${OPENROUTER_MODEL_SMALL:-}
+      OPENROUTER_MODEL_MID: ${OPENROUTER_MODEL_MID:-}
+      OPENROUTER_MODEL_FRONTIER: ${OPENROUTER_MODEL_FRONTIER:-}
+      OPENROUTER_MODEL_SKEPTIC: ${OPENROUTER_MODEL_SKEPTIC:-}
+      OPENROUTER_FALLBACKS: ${OPENROUTER_FALLBACKS:-}
+      OPENROUTER_SKEPTIC_FALLBACKS: ${OPENROUTER_SKEPTIC_FALLBACKS:-}
+      MODEL_SMALL: ${MODEL_SMALL:-gemini-3.5-flash}
+      MODEL_MID: ${MODEL_MID:-gemini-3.5-flash}
+      MODEL_FRONTIER: ${MODEL_FRONTIER:-gemini-3.5-flash}
+      MODEL_SKEPTIC: ${MODEL_SKEPTIC:-gemini-3.5-flash}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: apps/agent-service
+    command: ["celery", "-A", "app.tasks:celery_app", "worker", "--beat", "--loglevel=INFO", "--concurrency=4"]
+    environment:
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      OTEL_SDK_DISABLED: "true"
+      CREWAI_DISABLE_TELEMETRY: "true"
+      GEMINI_MAX_CONCURRENCY: ${GEMINI_MAX_CONCURRENCY:-4}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL_SMALL: ${OPENROUTER_MODEL_SMALL:-}
+      OPENROUTER_MODEL_MID: ${OPENROUTER_MODEL_MID:-}
+      OPENROUTER_MODEL_FRONTIER: ${OPENROUTER_MODEL_FRONTIER:-}
+      OPENROUTER_MODEL_SKEPTIC: ${OPENROUTER_MODEL_SKEPTIC:-}
+      OPENROUTER_FALLBACKS: ${OPENROUTER_FALLBACKS:-}
+      OPENROUTER_SKEPTIC_FALLBACKS: ${OPENROUTER_SKEPTIC_FALLBACKS:-}
+      MODEL_SMALL: ${MODEL_SMALL:-gemini-3.5-flash}
+      MODEL_MID: ${MODEL_MID:-gemini-3.5-flash}
+      MODEL_FRONTIER: ${MODEL_FRONTIER:-gemini-3.5-flash}
+      MODEL_SKEPTIC: ${MODEL_SKEPTIC:-gemini-3.5-flash}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Set WEBHOOK_SECRET in .env}
+      CALLBACK_URL: http://web:3000/api/internal/pipeline-events
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-https://cloud.langfuse.com}
+      MODEL_PRICES_JSON: ${MODEL_PRICES_JSON:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_STORAGE_BUCKET: ${SUPABASE_STORAGE_BUCKET:-talentlens-resumes}
+      UPLOAD_DIR: /data/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - uploads:/data/uploads
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: talentlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-talentlens}
+      POSTGRES_DB: talentlens
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "talentlens", "-d", "talentlens"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:
+  uploads:

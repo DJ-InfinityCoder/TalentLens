@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+html, * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 42%, transparent) transparent;
+}
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-brand-500: #087b70;
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+}
+:root {
+  color-scheme: light dark;
+  --surface: #fff;
+  --ink: #102934;
+  --line: #d8e4e8;
+  --muted: #496571;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #172b34;
+    --ink: #eaf5f6;
+    --line: #34515b;
+    --muted: #b3cbd2;
+  }
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+}
+.login {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.brand {
+  background: #103843;
+  color: #fff;
+  padding: clamp(2rem, 7vw, 7rem);
+  display: grid;
+  align-content: space-between;
+  gap: 4rem;
+}
+.brand p {
+  font-size: clamp(2.4rem, 5.2vw, 5.4rem);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.mark {
+  color: #75d9c9;
+  font-size: 1.8rem;
+}
+.login-panel {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+.login-form {
+  display: grid;
+  gap: 1.2rem;
+  width: min(100%, 24rem);
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+input,
+button {
+  border-radius: 0.55rem;
+  min-height: 2.8rem;
+  padding: 0.55rem 0.8rem;
+}
+input {
+  border: 1px solid var(--line);
+}
+button {
+  background: var(--color-brand-500);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid #159789;
+  outline-offset: 3px;
+}
+:is(input, textarea, select):focus-visible {
+  outline-width: 1px;
+  outline-offset: 1px;
+}
+[role="alert"] {
+  color: light-dark(#9f2040, #ffa7bf);
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1.5rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+.secondary {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.jobs {
+  max-width: 72rem;
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+.jobs p {
+  color: var(--muted);
+}
+.job-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.job-card {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+.job-card h2 {
+  font-weight: 650;
+}
+@media (max-width: 700px) {
+  .login {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .brand {
+    gap: 1.2rem;
+  }
+}
+
+.talentlens-mark { flex: none; }
+.talentlens-ring { transform-origin: 28px 28px; }
+.talentlens-scan { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tl-brand,.identity,.wordmark):is(:hover,:focus-visible) .talentlens-ring { animation: tl-logo-spin .9s cubic-bezier(.6,0,.2,1); }
+  :is(.tl-brand,.identity,.wordmark):is(:hover,:focus-visible) .talentlens-scan { animation: tl-logo-scan .8s ease-out; }
+  :is(.tl-brand,.identity,.wordmark):is(:hover,:focus-visible) .talentlens-head { animation: tl-logo-head .8s ease-out; }
+}
+@keyframes tl-logo-spin { to { transform: rotate(360deg); } }
+@keyframes tl-logo-scan { 20% { opacity: .65; } to { opacity: 0; transform: translateY(33px); } }
+@keyframes tl-logo-head { 55% { fill: #fff; } }

@@ -1,0 +1,11 @@
+{
+  "name": "talentlens",
+  "private": true,
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "lint": "pnpm --filter @talentlens/web lint",
+    "typecheck": "pnpm --filter @talentlens/web typecheck",
+    "test": "pnpm --filter @talentlens/web test",
+    "build": "pnpm --filter @talentlens/web build"
+  }
+}

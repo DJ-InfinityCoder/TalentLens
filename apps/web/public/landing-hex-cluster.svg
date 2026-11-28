@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144">
+  <defs>
+    <linearGradient id="fade" x2="1" y2="1">
+      <stop stop-color="#6a9bfe"/>
+      <stop offset="1" stop-color="#6a9bfe" stop-opacity="0"/>
+    </linearGradient>
+    <path id="cell" d="M25 1 49 15v28L25 57 1 43V15Z"/>
+  </defs>
+  <g fill="url(#fade)" fill-opacity=".085" stroke="#6a9bfe" stroke-opacity=".17">
+    <use href="#cell" x="26"/>
+    <use href="#cell" y="43"/>
+    <use href="#cell" x="52" y="43"/>
+    <use href="#cell" x="26" y="86" opacity=".65"/>
+    <use href="#cell" x="78" y="86" opacity=".35"/>
+    <use href="#cell" x="104" y="43" opacity=".24"/>
+  </g>
+</svg>

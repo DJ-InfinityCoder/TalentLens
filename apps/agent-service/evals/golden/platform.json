@@ -1,0 +1,482 @@
+[
+  {
+    "id": "synthetic-1",
+    "resume": "Built SQL services.\nDelivered a migration for 12 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-2",
+    "resume": "Built SQL services.\nDelivered a migration for 13 internal applications.\nCGPA 6.1/10",
+    "cgpa": "6.1",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-3",
+    "resume": "Built SQL services.\nDelivered a migration for 14 internal applications.\nCGPA 6.2/10",
+    "cgpa": "6.2",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-4",
+    "resume": "Built SQL services.\nDelivered a migration for 15 internal applications.\nCGPA 6.3/10",
+    "cgpa": "6.3",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-5",
+    "resume": "Built SQL services.\nDelivered a migration for 16 internal applications.\nCGPA 6.4/10",
+    "cgpa": "6.4",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-6",
+    "resume": "Built SQL services.\nDelivered a migration for 17 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-7",
+    "resume": "Built SQL services.\nDelivered a migration for 18 internal applications.\nCGPA 6.6/10",
+    "cgpa": "6.6",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-8",
+    "resume": "Built SQL services.\nDelivered a migration for 19 internal applications.\nCGPA 6.7/10",
+    "cgpa": "6.7",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-9",
+    "resume": "Built SQL services.\nDelivered a migration for 20 internal applications.\nCGPA 6.8/10",
+    "cgpa": "6.8",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-10",
+    "resume": "Built SQL services.\nDelivered a migration for 21 internal applications.\nCGPA 6.9/10",
+    "cgpa": "6.9",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-11",
+    "resume": "Built SQL services.\nDelivered a migration for 22 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-12",
+    "resume": "Built SQL services.\nDelivered a migration for 23 internal applications.\nCGPA 7.1/10",
+    "cgpa": "7.1",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-13",
+    "resume": "Built SQL services.\nDelivered a migration for 24 internal applications.\nCGPA 7.2/10",
+    "cgpa": "7.2",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-14",
+    "resume": "Built SQL services.\nDelivered a migration for 25 internal applications.\nCGPA 7.3/10",
+    "cgpa": "7.3",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-15",
+    "resume": "Built SQL services.\nDelivered a migration for 26 internal applications.\nCGPA 7.4/10",
+    "cgpa": "7.4",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-16",
+    "resume": "Built SQL services.\nDelivered a migration for 27 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-17",
+    "resume": "Built SQL services.\nDelivered a migration for 28 internal applications.\nCGPA 7.6/10",
+    "cgpa": "7.6",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-18",
+    "resume": "Built SQL services.\nDelivered a migration for 29 internal applications.\nCGPA 7.7/10",
+    "cgpa": "7.7",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-19",
+    "resume": "Built SQL services.\nDelivered a migration for 30 internal applications.\nCGPA 7.8/10",
+    "cgpa": "7.8",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-20",
+    "resume": "Built SQL services.\nDelivered a migration for 31 internal applications.\nCGPA 7.9/10",
+    "cgpa": "7.9",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-21",
+    "resume": "Built SQL services.\nDelivered a migration for 32 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-22",
+    "resume": "Built SQL services.\nDelivered a migration for 33 internal applications.\nCGPA 8.1/10",
+    "cgpa": "8.1",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-23",
+    "resume": "Built SQL services.\nDelivered a migration for 34 internal applications.\nCGPA 8.2/10",
+    "cgpa": "8.2",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-24",
+    "resume": "Built SQL services.\nDelivered a migration for 35 internal applications.\nCGPA 8.3/10",
+    "cgpa": "8.3",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-25",
+    "resume": "Built SQL services.\nDelivered a migration for 36 internal applications.\nCGPA 8.4/10",
+    "cgpa": "8.4",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-26",
+    "resume": "Built SQL services.\nDelivered a migration for 37 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-27",
+    "resume": "Built SQL services.\nDelivered a migration for 38 internal applications.\nCGPA 8.6/10",
+    "cgpa": "8.6",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-28",
+    "resume": "Built SQL services.\nDelivered a migration for 39 internal applications.\nCGPA 8.7/10",
+    "cgpa": "8.7",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-29",
+    "resume": "Built SQL services.\nDelivered a migration for 40 internal applications.\nCGPA 8.8/10",
+    "cgpa": "8.8",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-30",
+    "resume": "Built SQL services.\nDelivered a migration for 41 internal applications.\nCGPA 8.9/10",
+    "cgpa": "8.9",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-31",
+    "resume": "Built SQL services.\nDelivered a migration for 42 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-32",
+    "resume": "Built SQL services.\nDelivered a migration for 43 internal applications.\nCGPA 9.1/10",
+    "cgpa": "9.1",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-33",
+    "resume": "Built SQL services.\nDelivered a migration for 44 internal applications.\nCGPA 9.2/10",
+    "cgpa": "9.2",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-34",
+    "resume": "Built SQL services.\nDelivered a migration for 45 internal applications.\nCGPA 9.3/10",
+    "cgpa": "9.3",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-35",
+    "resume": "Built SQL services.\nDelivered a migration for 46 internal applications.\nCGPA 9.4/10",
+    "cgpa": "9.4",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-36",
+    "resume": "Built SQL services.\nDelivered a migration for 47 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-37",
+    "resume": "Built SQL services.\nDelivered a migration for 48 internal applications.\nCGPA 9.6/10",
+    "cgpa": "9.6",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-38",
+    "resume": "Built SQL services.\nDelivered a migration for 49 internal applications.\nCGPA 9.7/10",
+    "cgpa": "9.7",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-39",
+    "resume": "Built SQL services.\nDelivered a migration for 50 internal applications.\nCGPA 9.8/10",
+    "cgpa": "9.8",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-40",
+    "resume": "Built SQL services.\nDelivered a migration for 51 internal applications.\nCGPA 6.0/10",
+    "cgpa": "6.0",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-41",
+    "resume": "Built SQL services.\nDelivered a migration for 52 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-42",
+    "resume": "Built SQL services.\nDelivered a migration for 53 internal applications.\nCGPA 6.2/10",
+    "cgpa": "6.2",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-43",
+    "resume": "Built SQL services.\nDelivered a migration for 54 internal applications.\nCGPA 6.3/10",
+    "cgpa": "6.3",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-44",
+    "resume": "Built SQL services.\nDelivered a migration for 55 internal applications.\nCGPA 6.4/10",
+    "cgpa": "6.4",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-45",
+    "resume": "Built SQL services.\nDelivered a migration for 56 internal applications.\nCGPA 6.5/10",
+    "cgpa": "6.5",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-46",
+    "resume": "Built SQL services.\nDelivered a migration for 57 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-47",
+    "resume": "Built SQL services.\nDelivered a migration for 58 internal applications.\nCGPA 6.7/10",
+    "cgpa": "6.7",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-48",
+    "resume": "Built SQL services.\nDelivered a migration for 59 internal applications.\nCGPA 6.8/10",
+    "cgpa": "6.8",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-49",
+    "resume": "Built SQL services.\nDelivered a migration for 60 internal applications.\nCGPA 6.9/10",
+    "cgpa": "6.9",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-50",
+    "resume": "Built SQL services.\nDelivered a migration for 61 internal applications.\nCGPA 7.0/10",
+    "cgpa": "7.0",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-51",
+    "resume": "Built SQL services.\nDelivered a migration for 62 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-52",
+    "resume": "Built SQL services.\nDelivered a migration for 63 internal applications.\nCGPA 7.2/10",
+    "cgpa": "7.2",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-53",
+    "resume": "Built SQL services.\nDelivered a migration for 64 internal applications.\nCGPA 7.3/10",
+    "cgpa": "7.3",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-54",
+    "resume": "Built SQL services.\nDelivered a migration for 65 internal applications.\nCGPA 7.4/10",
+    "cgpa": "7.4",
+    "criterion": "fail",
+    "tier": "REJECT",
+    "score": 0
+  },
+  {
+    "id": "synthetic-55",
+    "resume": "Built SQL services.\nDelivered a migration for 66 internal applications.\nCGPA 7.5/10",
+    "cgpa": "7.5",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-56",
+    "resume": "Built SQL services.\nDelivered a migration for 67 internal applications.",
+    "cgpa": null,
+    "criterion": "not found",
+    "tier": "HOLD",
+    "score": 85
+  },
+  {
+    "id": "synthetic-57",
+    "resume": "Built SQL services.\nDelivered a migration for 68 internal applications.\nCGPA 7.7/10",
+    "cgpa": "7.7",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-58",
+    "resume": "Built SQL services.\nDelivered a migration for 69 internal applications.\nCGPA 7.8/10",
+    "cgpa": "7.8",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-59",
+    "resume": "Built SQL services.\nDelivered a migration for 70 internal applications.\nCGPA 7.9/10",
+    "cgpa": "7.9",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  },
+  {
+    "id": "synthetic-60",
+    "resume": "Built SQL services.\nDelivered a migration for 71 internal applications.\nCGPA 8.0/10",
+    "cgpa": "8.0",
+    "criterion": "pass",
+    "tier": "SHORTLIST",
+    "score": 85
+  }
+]

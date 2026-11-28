@@ -1,0 +1,62 @@
+name: Verify TalentLens
+on: [push, pull_request]
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://talentlens:talentlens@localhost:5432/talentlens
+      NEXTAUTH_URL: http://127.0.0.1:3000
+      AUTH_URL: http://127.0.0.1:3000
+      NEXTAUTH_SECRET: ci-only-synthetic-auth-session-secret
+      AGENT_API_KEY: ci-only-synthetic-agent-service-key
+      WEBHOOK_SECRET: ci-only-synthetic-webhook-signing-key
+      DEMO_PASSWORD: ci-only-synthetic-demo-password
+      AGENT_SERVICE_URL: http://127.0.0.1:8000
+      CALLBACK_URL: http://127.0.0.1:3000/api/internal/pipeline-events
+      UPLOAD_DIR: /tmp/talentlens-e2e
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: talentlens
+          POSTGRES_PASSWORD: talentlens
+          POSTGRES_DB: talentlens
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @talentlens/web exec prisma generate
+      - run: pnpm --filter @talentlens/web exec prisma validate
+      - run: pnpm --filter @talentlens/web exec prisma migrate deploy
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm build
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install fastapi uvicorn 'celery[redis]' httpx python-multipart 'pymupdf<2' python-docx rapidfuzz defusedxml
+      - run: pnpm --filter @talentlens/web db:seed
+      - run: pnpm --filter @talentlens/web exec playwright install --with-deps chromium
+      - name: Exercise recruiter workflow with synthetic model responses
+        run: |
+          (cd apps/agent-service && python -m uvicorn tests.e2e_service:app --port 8000) &
+          pnpm --filter @talentlens/web start &
+          trap 'kill $(jobs -pr) 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:3000/login >/dev/null && curl -fsS -H "X-Api-Key: $AGENT_API_KEY" http://127.0.0.1:8000/health; then break; fi
+            sleep 1
+          done
+          pnpm --filter @talentlens/web exec playwright test
+  worker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/agent-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements-dev.txt
+      - run: python -m spacy download en_core_web_sm
+      - run: ruff check && mypy app tests && pytest -q

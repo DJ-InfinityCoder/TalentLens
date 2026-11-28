@@ -1,0 +1,125 @@
+.compare-header {
+  gap: 8px 16px;
+}
+
+.compare-header p,
+.compare-empty {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.compare-selection,
+.compare-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.desk-main .compare-selection > button.compare-clear {
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.compare-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.compare-picker .compare-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.compare-option[data-selected="true"],
+.compare-option:hover:not(:has(:disabled)) {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.compare-option:has(:disabled) {
+  opacity: .65;
+  cursor: default;
+}
+
+.compare-option input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--workspace-primary);
+}
+
+.compare-option-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.compare-option small,
+.compare-legend small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.compare-option-score {
+  flex: none;
+  align-self: center;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.desk .compare-option-score small { display: inline; }
+
+.compare-legend > span {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.compare-legend i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.compare-table th,
+.compare-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compare-table th[scope="col"] {
+  min-width: 114px;
+}
+
+.compare-table th[scope="row"] {
+  min-width: 125px;
+  max-width: 32ch;
+  font-weight: 600;
+}

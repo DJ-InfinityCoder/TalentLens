@@ -1,0 +1,15 @@
+.env
+.env.*
+.pnpm-store
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+.git
+.local-verification
+**/uploads
+**/test-results
+**/playwright-report
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
